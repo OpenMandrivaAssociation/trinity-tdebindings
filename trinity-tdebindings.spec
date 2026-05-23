@@ -21,8 +21,8 @@
 
 Name:			trinity-%{tde_pkg}
 Summary:		TDE bindings to non-C++ languages
-Version:		14.1.5
-Release:    6
+Version:		14.1.6
+Release:    1
 Group:			System/GUI/Other
 URL:			http://www.trinitydesktop.org/
 
@@ -34,7 +34,7 @@ Source1:		%{name}-rpmlintrc
 
 BuildRequires:  autoconf automake libtool m4
 
-BuildRequires:	trinity-arts-devel >= 1.5.10
+BuildRequires:	trinity-arts-devel >= %{version}
 BuildRequires:	trinity-tdelibs-devel >= %{version}
 
 %{!?with_clang:BuildRequires:	gcc-c++}
@@ -116,7 +116,7 @@ BuildRequires:	perl-devel
 %define perl_vendorarch %{expand:%%(eval `perl -V:installvendorarch`; echo $installvendorarch)}
 
 ## QScintilla
-%{?with_tqscintilla:BuildRequires:	%{_lib}tqscintilla-devel >= 1.7.1}
+%{?with_tqscintilla:BuildRequires:	%{_lib}tqscintilla-devel >= %{version}}
 
 Obsoletes:	trinity-kdebindings < %{EVRD}
 Provides:	trinity-kdebindings = %{EVRD}
@@ -874,7 +874,7 @@ This package contains the development files for DCOP bindings for C.
 Summary:	Development files for %{name}
 Group:		Development/Languages/Other
 
-Requires:	trinity-tdelibs-devel >= %{tde_version}
+Requires:	trinity-tdelibs-devel >= %{version}
 Requires:	%{name} = %{EVRD}
 
 Obsoletes:	trinity-kdebindings-devel < %{EVRD}
@@ -901,7 +901,7 @@ This package contains the development files for the TDE bindings.
 %defattr(-,root,root,-)
 
 %prep
-%autosetup -p1 -n %{tarball_name}-%{version}%{?preversion:~%{preversion}}
+%autosetup -p1 -n %{tarball_name}-%{version}
 
 %if "%{?perl_vendorarch}" == ""
 exit 1
