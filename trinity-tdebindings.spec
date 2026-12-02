@@ -22,9 +22,9 @@
 Name:			trinity-%{tde_pkg}
 Summary:		TDE bindings to non-C++ languages
 Version:		14.1.6
-Release:	3
+Release:	4
 Group:			System/GUI/Other
-URL:			http://www.trinitydesktop.org/
+URL:			https://www.trinitydesktop.org/
 
 License:	GPLv2+
 
